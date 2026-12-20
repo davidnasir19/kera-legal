@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Politique de confidentialité — KERA</title>
+  <style>
+    :root { --bg: #faf7f4; --card: #ffffff; --text: #1f1714; --muted: #655852; --accent: #b85c38; --border: #e9dfd7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 820px; margin: 0 auto; padding: 36px 20px 64px; }
+    nav { margin-bottom: 24px; font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    article { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; }
+    h1 { margin-top: 0; font-size: 1.85rem; }
+    h2 { margin-top: 28px; font-size: 1.2rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.94rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f5eee8; }
+    .callout { background: #fdf4ef; border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 8px; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="../">Accueil légal</a>
+      <a href="../privacy/">Confidentialité</a>
+      <a href="../terms/">Conditions (EULA)</a>
+      <a href="../support/">Assistance</a>
+      <a href="../delete-account/">Supprimer mon compte</a>
+      <a href="../credits/">Crédits 3D</a>
+    </nav>
+    <article>
+      <h1>Politique de confidentialité — KERA</h1>
+      <p><strong>Dernière mise à jour :</strong> 20 décembre 2026 · <strong>Application :</strong> KERA (iOS / iPadOS / macOS Apple Silicon, <code>com.kera.app</code>).</p>
+
+      <div class="callout">
+        <strong>Avertissement non médical :</strong> KERA est un outil cosmétique de suivi capillaire et d'observation visuelle. KERA ne pose aucun diagnostic médical et ne vend jamais vos données à des tiers publicitaires (<code>NSPrivacyTracking = false</code>).
+      </div>
+
+      <h2>1. Traitement exact de vos photos et données visuelles</h2>
+      <ul>
+        <li><strong>Nettoyage EXIF/GPS local avant tout stockage ou envoi :</strong> chaque photo capturée pour un bilan capillaire ou sélectionnée pour une inspiration coiffure est recodée localement sur votre appareil par <code>ProofImageProcessor</code> afin de supprimer <strong>100 % des métadonnées EXIF, GPS, TIFF et IPTC</strong> et de borner sa taille (&lt; 300 Ko). Si la purge EXIF échoue, l'image n'est ni conservée ni transmise.</li>
+        <li><strong>Stockage local chiffré :</strong> vos photos de suivi et mesures sont stockées localement sur votre appareil dans un répertoire privé chiffré par la protection matérielle iOS (<code>FileProtectionType.complete</code>) et SwiftData.</li>
+        <li><strong>Envoi à Google Gemini uniquement avec consentement explicite :</strong> aucune photo n'est transmise au serveur Supabase ni à l'API <strong>Google Gemini</strong> sans votre consentement biométrique explicite activé lors de l'onboarding ou dans <em>Préférences → Confidentialité &amp; Analyse IA</em> (désactivé par défaut). Les photos transmises via nos Edge Functions Supabase chiffrées en TLS servent exclusivement à produire votre observation cosmétique ou votre aperçu coiffure ; elles ne sont pas utilisées pour la publicité ciblée.</li>
+        <li><strong>Révocation immédiate :</strong> vous pouvez révoquer votre consentement à tout moment dans <em>Préférences → Confidentialité &amp; Analyse IA</em>. La révocation bloque immédiatement tout nouvel envoi d'image vers les services IA.</li>
+      </ul>
+
+      <h2>2. Autres données traitées</h2>
+      <ul>
+        <li><strong>Voix &amp; Mode Live :</strong> lorsque vous lancez un appel vocal Gemini Live ou la dictée vocale, le flux audio est transmis uniquement pendant la session active afin de générer la réponse vocale et sa transcription.</li>
+        <li><strong>Localisation approximative (optionnelle) :</strong> utilisée uniquement sur autorisation pour adapter vos conseils capillaires à la météo locale (humidité, température, indice UV), sans historique de déplacement.</li>
+        <li><strong>Compte, abonnements &amp; communauté :</strong> identifiant de compte Supabase Auth, statut d'abonnement KERA Pro vérifié via Apple StoreKit 2, ainsi que les publications, réactions et signalements que vous choisissez de publier dans l'espace communautaire.</li>
+      </ul>
+
+      <h2>3. Durées de conservation</h2>
+      <table>
+        <thead>
+          <tr><th>Catégorie de données</th><th>Durée de conservation maximale</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Photos de suivi locales &amp; profil capillaire SwiftData</td><td>Conservées sur votre appareil jusqu'à suppression manuelle ou suppression de compte.</td></tr>
+          <tr><td>Profil mesuré cloud &amp; checkpoints de vérification</td><td>Pendant la durée de vie active du compte ; supprimés immédiatement lors de la suppression du compte.</td></tr>
+          <tr><td>Images transmises à Google Gemini (analyse Vision / aperçu)</td><td>Traitement transitoire à la demande pour générer la réponse ; aucune galerie serveur permanente pour les aperçus coiffure.</td></tr>
+          <tr><td>Stories communautaires</td><td>Expiration automatique après <strong>24 heures</strong> (purge périodique des stories expirées).</td></tr>
+          <tr><td>Publications communautaires &amp; participations tournois</td><td>Jusqu'à suppression par l'auteur, retrait par modération ou suppression du compte.</td></tr>
+          <tr><td>Journaux de modération &amp; quotas techniques</td><td>Maximum <strong>90 jours</strong> glissants à des fins de sécurité anti-abus et de suivi des quotas.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4. Sous-traitants techniques</h2>
+      <ul>
+        <li><strong>Supabase (UE — eu-west-1) :</strong> authentification, base de données sécurisée par Row-Level Security (RLS), Edge Functions et stockage privé chiffré.</li>
+        <li><strong>Google Gemini API :</strong> analyse visuelle multimodale, réponses du Super-Assistant, synthèse vocale et session vocale Gemini Live (uniquement sur demande active et, pour les images, sous consentement explicite).</li>
+        <li><strong>Apple (StoreKit 2 &amp; WeatherKit/CoreLocation) :</strong> facturation des abonnements KERA Pro et données météo locales.</li>
+      </ul>
+
+      <h2>5. Vos droits (RGPD) &amp; suppression définitive</h2>
+      <p>Vous disposez d'un droit d'accès, de rectification, de retrait du consentement et d'effacement de vos données. Vous pouvez supprimer immédiatement votre compte et l'ensemble de vos données depuis l'application (<em>Préférences → Gestion du compte → Supprimer mon compte et mes données</em>) ou consulter la procédure dédiée sur <a href="../delete-account/">la page Suppression du compte</a>.</p>
+      <p>Pour toute question liée à la confidentialité : <a href="mailto:support@kera-hair.app">support@kera-hair.app</a> (ou via notre <a href="../support/">page Assistance</a>).</p>
+    </article>
+  </main>
+</body>
+</html>
