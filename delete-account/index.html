@@ -38,10 +38,10 @@
         <li>Descendez jusqu'à la section <strong>Gestion du compte</strong>.</li>
         <li>Touchez <strong>Supprimer mon compte et mes données</strong> et confirmez.</li>
       </ol>
-      <p>L'application efface immédiatement vos photos de preuves chiffrées locales, votre base SwiftData locale, puis appelle la fonction serveur sécurisée <code>delete-account</code> qui purge vos fichiers Storage (scans chiffrés, médias sociaux/communautaires, avatars), vos enregistrements cloud et votre compte d'authentification.</p>
+      <p>L'application appelle d'abord la fonction serveur sécurisée <code>delete-account</code> qui purge avec pagination complète vos fichiers Storage (<code>kera-scans-encrypted</code>, <code>social-media</code>, <code>avatars</code>, <code>community-media</code>), vos enregistrements applicatifs cloud puis votre compte d'authentification (si une étape serveur échoue, une erreur explicite s'affiche afin de vous permettre de réessayer). Une fois la suppression serveur confirmée, l'application efface localement vos photos de suivi (<code>ScanPhotoStore</code>), le cache d'aperçus coiffure (<code>KeraHairstylePreviews</code>), vos notes vocales locales (<code>KeraVoiceNotes</code>), le cache audio TTS et votre base SwiftData.</p>
 
       <h2>2. Demande de suppression sans accès à l'application</h2>
-      <p>Si vous avez désinstallé l'application et souhaitez demander l'effacement de vos données serveur, écrivez à <a href="mailto:support@kera-hair.app?subject=Demande%20de%20suppression%20de%20compte%20KERA">support@kera-hair.app</a> avec l'objet <em>« Demande de suppression de compte KERA »</em> en indiquant l'adresse e-mail associée à votre compte. La suppression est effectuée sous 72 heures ouvrées maximum avec confirmation écrite.</p>
+      <p>Si vous avez désinstallé l'application et souhaitez demander l'effacement de vos données serveur, écrivez à <a href="mailto:familleloucou016@gmail.com?subject=Demande%20de%20suppression%20de%20compte%20KERA">familleloucou016@gmail.com</a> avec l'objet <em>« Demande de suppression de compte KERA »</em> en indiquant l'adresse e-mail associée à votre compte. La suppression est effectuée sous 72 heures ouvrées maximum avec confirmation écrite.</p>
 
       <div class="callout">
         <strong>Abonnement Apple KERA Pro :</strong> la suppression de votre compte KERA n'annule pas automatiquement un abonnement actif facturé par Apple. Pensez à le résilier dans <em>Réglages iOS → Identifiant Apple → Abonnements</em>.
